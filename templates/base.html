@@ -19,9 +19,12 @@
 <meta name="robots" content="index, follow">
 <meta name="author" content="{{ config.author }}">
 <meta name="generator" content="Zola">
-<meta name="theme-color" content="oklch(0.985 0.0082 91.48)">
-<meta name="color-scheme" content="light">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1d1e1e">
+<meta name="color-scheme" content="light dark">
+<script>(function(){try{var t=localStorage.getItem("site-theme");if(t==="dark"||t==="light"){document.documentElement.setAttribute("data-theme",t);}}catch(e){}})();</script>
 <link rel="preload" href="/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/style.css">
 <link rel="sitemap" type="application/xml" title="Sitemap" href="/sitemap.xml">
 <link rel="alternate" type="application/atom+xml" title="{{ config.title }} Atom feed" href="/atom.xml">
@@ -46,5 +49,6 @@
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 {% block content %}{% endblock content %}
+<script>(function(){var KEY="site-theme",root=document.documentElement,media=window.matchMedia("(prefers-color-scheme: dark)"),btn=document.getElementById("theme-toggle");function stored(){try{var s=localStorage.getItem(KEY);return s==="dark"||s==="light"?s:null;}catch(e){return null;}}function isDark(){var c=stored();return c?c==="dark":media.matches;}function apply(){var d=isDark();if(stored()){root.setAttribute("data-theme",d?"dark":"light");}else{root.removeAttribute("data-theme");}if(btn){btn.textContent=d?"light":"dark";btn.setAttribute("aria-label",d?"Switch to light mode":"Switch to dark mode");btn.setAttribute("aria-pressed",d?"true":"false");}}if(btn){btn.addEventListener("click",function(){try{localStorage.setItem(KEY,isDark()?"light":"dark");}catch(e){}apply();});}if(media.addEventListener){media.addEventListener("change",apply);}apply();})();</script>
 </body>
 </html>

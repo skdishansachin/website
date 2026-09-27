@@ -28,11 +28,33 @@
 </header>
 
 <main class="page__main" id="main-content">
-  <article class="post">
+  <article class="post{% if page.extra.numbered_sections %} post--numbered{% endif %}">
     <header class="post__header">
       <h1 class="post__title">{{ page.title }}</h1>
       <p class="post__meta">{% if page.date %}<time class="post__meta-date" datetime="{{ page.date | date(format="%Y-%m-%d") }}">{{ page.date | date(format="%Y-%m-%d") }}</time>{% endif %}<span class="post__meta-separator" aria-hidden="true">·</span><span>{{ page.reading_time }} min read</span></p>
+      {% if page.extra.abstract %}
+      <p class="post__abstract">{{ page.extra.abstract }}</p>
+      {% endif %}
     </header>
+
+    {% if page.extra.toc and page.toc %}
+    <nav class="post__toc" aria-label="Contents">
+      <p class="post__toc-title">Contents</p>
+      <ul class="post__toc-list">
+      {% for h in page.toc %}
+        <li><a href="{{ h.permalink | safe }}">{{ h.title }}</a>
+        {% if h.children %}
+        <ul>
+        {% for c in h.children %}
+          <li><a href="{{ c.permalink | safe }}">{{ c.title }}</a></li>
+        {% endfor %}
+        </ul>
+        {% endif %}
+        </li>
+      {% endfor %}
+      </ul>
+    </nav>
+    {% endif %}
 
     <div class="post__content">
     {{ page.content | safe }}
@@ -42,5 +64,6 @@
 
 <footer class="site-footer">
   <p class="site-footer__text">&copy; 2026 {{config.title}}</p>
+  <p class="site-footer__credit">Theme adapted from <a href="https://randsinrepose.com/" rel="noopener" target="_blank">Rands in Repose</a></p>
 </footer>
 {% endblock content %}

@@ -6,6 +6,11 @@
 {% block content %}
 <header class="site-header site-header--compact">
   <p class="site-header__title">{{config.title}}</p>
+  <nav class="site-header__nav" aria-label="Back">
+    <a class="site-header__back" href="/" rel="home">← back</a>
+    <span class="post__meta-separator" aria-hidden="true">·</span>
+    {% include "theme_toggle.html" %}
+  </nav>
 </header>
 
 <main class="page__main" id="main-content">
@@ -23,5 +28,6 @@
 
 <footer class="site-footer">
   <p class="site-footer__text">&copy; 2026 {{config.title}}</p>
+  <p class="site-footer__credit">Theme adapted from <a href="https://randsinrepose.com/" rel="noopener" target="_blank">Rands in Repose</a></p>
 </footer>
 {% endblock content %}

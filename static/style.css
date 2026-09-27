@@ -108,7 +108,7 @@
 }
 
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
 
   /* single spacing scale (root 16px): xs 8px, sm 16px, md 28px, lg 36px, xl 48px */
   --space-xs: 0.5rem;
@@ -117,16 +117,54 @@
   --space-lg: 2.25rem;
   --space-xl: 3rem;
 
-  --measure: 65ch;
+  --measure: 85ch;
 
-  --color-bg: oklch(0.985 0.0082 91.48);
-  --color-text: oklch(0.2178 0 89.88);
-  --color-link: oklch(0.4949 0.1992 260.6);
-  --color-link-visited: oklch(0.4949 0.1992 260.6);
-  --color-link-hover: oklch(0.4023 0.1518 259.66);
-  --color-code-bg: oklch(0.9881 0 89.88);
-  --color-code-inline-bg: oklch(0.9782 0.0034 247.86);
-  --color-muted: oklch(0.5169 0.019 79.26);
+  --color-bg: #fff;
+  --color-text: #474747;
+  --color-link: #2440c9;
+  --color-link-visited: #2440c9;
+  --color-link-hover: #16277a;
+  --color-code-bg: #f2f3f3;
+  --color-code-inline-bg: #e5e7e7;
+  --color-muted: #7e7e7e;
+}
+
+/* dark theme (randsinrepose-inspired palette): follows the OS, with an
+   explicit [data-theme] choice (set by the toggle) winning over it */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --color-bg: #1d1e1e;
+    --color-text: #e8e8e6;
+    --color-link: #8aa8ff;
+    --color-link-visited: #8aa8ff;
+    --color-link-hover: #b9cbff;
+    --color-code-bg: #262727;
+    --color-code-inline-bg: #2b2c2c;
+    --color-muted: #a6a6a3;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-bg: #1d1e1e;
+  --color-text: #e8e8e6;
+  --color-link: #8aa8ff;
+  --color-link-visited: #8aa8ff;
+  --color-link-hover: #b9cbff;
+  --color-code-bg: #262727;
+  --color-code-inline-bg: #2b2c2c;
+  --color-muted: #a6a6a3;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+html {
+  background-color: var(--color-bg);
 }
 
 /* minimal reset: one source of truth, no UA ghost margins */
@@ -158,6 +196,8 @@ body {
   font-family: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 18px;
   line-height: 1.6;
+  text-align: justify;
+  hyphens: auto;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
@@ -245,6 +285,7 @@ pre code {
 
 .site-header__nav {
   margin-top: var(--space-sm);
+  text-transform: uppercase;
 }
 
 /* compact header: post view — plain title with back link below */
@@ -322,11 +363,145 @@ pre code {
   margin-bottom: var(--space-lg);
 }
 
-/* writeups block (homepage list) */
-.writeups {
-  margin-top: var(--space-md);
+/* tables (GFM markdown; no wrapper element, so horizontal scroll
+   comes from block display on the table itself) */
+.post__content table {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9em;
+  text-align: left;
+  margin-bottom: var(--space-lg);
 }
 
+.post__content th,
+.post__content td {
+  padding: var(--space-xs) var(--space-sm);
+  vertical-align: top;
+  border-bottom: 1px solid var(--color-code-inline-bg);
+}
+
+.post__content th {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 0.85em;
+  white-space: nowrap;
+  border-bottom: 2px solid var(--color-muted);
+}
+
+.post__content tr:last-child td {
+  border-bottom: 0;
+}
+
+/* post abstract block (opt-in via [extra] abstract) */
+.post__abstract {
+  font-size: 0.95em;
+  font-style: italic;
+  margin-top: var(--space-sm);
+  padding-inline: var(--space-sm);
+}
+
+/* post TOC (opt-in via [extra] toc = true; rendered from page.toc) */
+.post__toc {
+  border: 1px solid var(--color-muted);
+  padding: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+
+.post__toc-title {
+  font-size: 0.85em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+  margin-bottom: var(--space-xs);
+}
+
+.post__toc-list,
+.post__toc-list ul {
+  list-style: none;
+}
+
+.post__toc-list ul {
+  padding-left: var(--space-sm);
+}
+
+.post__toc-list li {
+  margin-top: var(--space-xs);
+}
+
+/* numbered sections (opt-in via [extra] numbered_sections = true; h2 only) */
+.post--numbered .post__content {
+  counter-reset: section;
+}
+
+.post--numbered .post__content h2 {
+  counter-increment: section;
+}
+
+.post--numbered .post__content h2::before {
+  content: counter(section) ". ";
+}
+
+.post--numbered .post__toc-list {
+  counter-reset: section;
+}
+
+.post--numbered .post__toc-list > li {
+  counter-increment: section;
+}
+
+.post--numbered .post__toc-list > li::before {
+  content: counter(section) ". ";
+  margin-right: 0.25em;
+}
+
+/* footnotes (Zola renders [^n] to .footnote-reference/.footnote-definition;
+   the sup floats into a fixed gutter so each note hangs cleanly) */
+.post__content .footnote-reference {
+  font-size: 0.75em;
+  line-height: 0;
+}
+
+.post__content .footnote-definition {
+  font-size: 0.85em;
+  text-align: left;
+}
+
+.post__content .footnote-definition:first-of-type {
+  border-top: 1px solid var(--color-muted);
+  padding-top: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+
+.post__content .footnote-definition:first-of-type::before {
+  content: "Notes";
+  display: block;
+  font-size: 0.85em;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-muted);
+  margin-bottom: var(--space-xs);
+}
+
+.post__content .footnote-definition-label {
+  float: left;
+  width: 2em;
+  font-weight: 700;
+  color: var(--color-link);
+}
+
+.post__content .footnote-definition p {
+  margin-bottom: var(--space-xs);
+  margin-left: 2em;
+  overflow: hidden;
+}
+
+/* writeups block (homepage list) */
 .writeups__title {
   font-family: "Bitter", Georgia, "Times New Roman", serif;
   font-size: 1.2em;
@@ -347,22 +522,6 @@ pre code {
   margin-left: var(--space-xs);
 }
 
-/* projects block (homepage list, mirrors writeups) */
-.projects__title {
-  font-size: 1.2em;
-  font-weight: 650;
-  letter-spacing: -0.01em;
-  margin-bottom: var(--space-sm);
-}
-
-.projects__list {
-  list-style: none;
-}
-
-.projects__item + .projects__item {
-  margin-top: var(--space-xs);
-}
-
 /* social block (homepage links) */
 .social__list {
   list-style: none;
@@ -381,6 +540,33 @@ pre code {
 
 .site-footer__text {
   margin: 0;
+}
+
+.site-footer__credit {
+  margin: var(--space-xs) 0 0;
+  font-size: 0.85em;
+  color: var(--color-muted);
+}
+
+/* theme-toggle block (text button inside the nav, styled like a link) */
+.theme-toggle {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-transform: uppercase;
+  color: var(--color-link);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.theme-toggle:visited {
+  color: var(--color-link-visited);
+}
+
+.theme-toggle:hover,
+.theme-toggle:focus-visible {
+  color: var(--color-link-hover);
 }
 
 /* utility: visually hidden */
