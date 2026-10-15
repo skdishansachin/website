@@ -129,8 +129,6 @@
   --color-muted: #7e7e7e;
 }
 
-/* dark theme (randsinrepose-inspired palette): follows the OS, with an
-   explicit [data-theme] choice (set by the toggle) winning over it */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
@@ -548,7 +546,18 @@ pre code {
   color: var(--color-muted);
 }
 
-/* theme-toggle block (text button inside the nav, styled like a link) */
+.theme-toggle[hidden] {
+  display: none;
+}
+
+/* collapse empty wrappers while the toggle stays hidden (no-JS) */
+.social__list > .social__item:has(> .theme-toggle[hidden]) {
+  display: none;
+}
+
+.site-header__nav:has(> .theme-toggle[hidden]) > .post__meta-separator {
+  display: none;
+}
 .theme-toggle {
   background: none;
   border: 0;
