@@ -1,4 +1,3 @@
-/* self-hosted fonts (static/fonts) — no CDN requests */
 @font-face {
   font-family: "Source Sans 3";
   font-style: normal;
@@ -110,7 +109,6 @@
 :root {
   color-scheme: light dark;
 
-  /* single spacing scale (root 16px): xs 8px, sm 16px, md 28px, lg 36px, xl 48px */
   --space-xs: 0.5rem;
   --space-sm: 1rem;
   --space-md: 1.75rem;
@@ -165,7 +163,6 @@ html {
   background-color: var(--color-bg);
 }
 
-/* minimal reset: one source of truth, no UA ghost margins */
 *,
 *::before,
 *::after {
@@ -241,7 +238,6 @@ pre code {
   padding: 0;
 }
 
-/* skip-link block */
 .skip-link {
   position: absolute;
   left: -9999px;
@@ -262,7 +258,6 @@ pre code {
   z-index: 100;
 }
 
-/* site-header block (used on every page) */
 .site-header {
   width: 100%;
   max-width: var(--measure);
@@ -286,7 +281,6 @@ pre code {
   text-transform: uppercase;
 }
 
-/* compact header: post view — plain title with back link below */
 .site-header--compact {
   margin-bottom: var(--space-md);
 }
@@ -295,7 +289,6 @@ pre code {
   margin-top: var(--space-xs);
 }
 
-/* page main block */
 .page__main {
   width: 100%;
   max-width: var(--measure);
@@ -303,7 +296,6 @@ pre code {
   flex: 1;
 }
 
-/* post block */
 .post__header {
   margin-bottom: var(--space-md);
 }
@@ -361,8 +353,6 @@ pre code {
   margin-bottom: var(--space-lg);
 }
 
-/* tables (GFM markdown; no wrapper element, so horizontal scroll
-   comes from block display on the table itself) */
 .post__content table {
   display: block;
   width: 100%;
@@ -394,7 +384,6 @@ pre code {
   border-bottom: 0;
 }
 
-/* post abstract block (opt-in via [extra] abstract) */
 .post__abstract {
   font-size: 0.95em;
   font-style: italic;
@@ -402,7 +391,6 @@ pre code {
   padding-inline: var(--space-sm);
 }
 
-/* post TOC (opt-in via [extra] toc = true; rendered from page.toc) */
 .post__toc {
   border: 1px solid var(--color-muted);
   padding: var(--space-sm);
@@ -431,7 +419,6 @@ pre code {
   margin-top: var(--space-xs);
 }
 
-/* numbered sections (opt-in via [extra] numbered_sections = true; h2 only) */
 .post--numbered .post__content {
   counter-reset: section;
 }
@@ -457,8 +444,6 @@ pre code {
   margin-right: 0.25em;
 }
 
-/* footnotes (Zola renders [^n] to .footnote-reference/.footnote-definition;
-   the sup floats into a fixed gutter so each note hangs cleanly) */
 .post__content .footnote-reference {
   font-size: 0.75em;
   line-height: 0;
@@ -499,7 +484,6 @@ pre code {
   overflow: hidden;
 }
 
-/* writeups block (homepage list) */
 .writeups__title {
   font-family: "Bitter", Georgia, "Times New Roman", serif;
   font-size: 1.2em;
@@ -520,7 +504,6 @@ pre code {
   margin-left: var(--space-xs);
 }
 
-/* social block (homepage links) */
 .social__list {
   list-style: none;
   display: flex;
@@ -528,7 +511,6 @@ pre code {
   margin-top: var(--space-sm);
 }
 
-/* site-footer block (every page) */
 .site-footer {
   width: 100%;
   max-width: var(--measure);
@@ -550,7 +532,6 @@ pre code {
   display: none;
 }
 
-/* collapse empty wrappers while the toggle stays hidden (no-JS) */
 .social__list > .social__item:has(> .theme-toggle[hidden]) {
   display: none;
 }
@@ -578,7 +559,6 @@ pre code {
   color: var(--color-link-hover);
 }
 
-/* utility: visually hidden */
 .u-visually-hidden {
   position: absolute;
   width: 1px;
