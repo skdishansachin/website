@@ -115,6 +115,10 @@ html {
   box-sizing: border-box;
 }
 
+* {
+  margin: 0;
+} 
+
 body,
 h1,
 h2,
@@ -269,7 +273,7 @@ pre code {
 }
 
 .post__content p {
-  margin-bottom: var(--space-lg);
+  margin-bottom: var(--space-md);
 }
 
 .post__content p:last-child {
@@ -328,6 +332,13 @@ pre code {
 
 .post__content tr:last-child td {
   border-bottom: 0;
+}
+
+.post__content blockquote {
+  margin: 1em 0;
+  padding: 0.5em 0 0.5em 1em;
+  border-left: 5px solid var(--color-code-bg);
+  text-transform: capitalize;
 }
 
 .post__abstract {
